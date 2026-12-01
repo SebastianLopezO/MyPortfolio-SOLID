@@ -241,14 +241,14 @@ export function ReasonsIndex() {
                         <li data-testid={`reason-index-item-${id}`} class="reason-row">
                             <Link to={links.detail("reasons", REASON_SLUG[id])}
                                   data-testid={`reason-index-link-${id}`}
-                                  class="group grid gap-5 rounded-2xl border border-border p-4 transition-colors hover:border-border-strong sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8">
+                                  class="group grid grid-cols-1 gap-5 rounded-2xl border border-border p-4 transition-colors hover:border-border-strong sm:grid-cols-[9rem_minmax(0,1fr)] sm:p-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8">
                                 <span aria-hidden="true"
-                                      class="grid aspect-[2/1] place-items-center rounded-xl sm:aspect-square"
+                                      class="grid aspect-[2/1] w-full min-w-0 place-items-center overflow-clip rounded-xl sm:aspect-square"
                                       style={{background: `var(--color-tile-${REASON_ART[id].tile})`}}>
                                     <img src={withBase(REASON_ART[id].file)} alt="" width={192} height={192}
                                          loading="lazy"
                                          decoding="async"
-                                         class="tile-illustration h-full max-h-40 w-auto sm:h-auto sm:w-[86%]"/>
+                                         class="tile-illustration max-h-32 w-auto max-w-[86%] object-contain sm:h-auto sm:max-h-none sm:w-[86%]"/>
                                 </span>
                                 <span class="min-w-0 self-center">
                                     <span class="block font-mono text-xs text-fg-subtle">{ordinal(index())}</span>

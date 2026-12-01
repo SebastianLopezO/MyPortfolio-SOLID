@@ -199,7 +199,7 @@ every pair in both themes.
 
 ## 7. Anti-Patterns (Banned)
 
-- No emoji in the interface, no Inter, no serif display, no faux bold, no gradient text.
+- No emoji in the interface, no Inter, no faux bold, no gradient text.
 - No accent color on text blocks: color lives in the layers and the illustrations.
 - No pure black (#000000) or pure white (#FFFFFF) surfaces, no neon glow.
 - No long cards: a tile is an illustration, a name and a few words; a row is a date, a title and a sentence.

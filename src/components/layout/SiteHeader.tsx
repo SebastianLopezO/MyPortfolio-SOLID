@@ -57,7 +57,7 @@ function useCurrentSection(sections: () => SectionId[], enabled: () => boolean) 
  * whose panel lists every section, the one being read marked. Below 80rem the sections always live in that panel.
  */
 export function SiteHeader(props: SiteHeaderProps) {
-    const {ui} = useContent();
+    const {lang, ui} = useContent();
     const {role, pathFor} = useRole();
     const [open, setOpen] = createSignal(false);
     const [folded, setFolded] = createSignal(false);
@@ -66,6 +66,14 @@ export function SiteHeader(props: SiteHeaderProps) {
     const current = useCurrentSection(items, () => !props.homeLinks);
     let panel: HTMLDivElement | undefined;
     let toggle: HTMLButtonElement | undefined;
+
+    const toggleMenu = () => {
+        const next = !open();
+        setOpen(next);
+        if (next) {
+            queueMicrotask(() => panel?.querySelector<HTMLElement>("a, button")?.focus());
+        }
+    };
 
     onMount(() => {
         let frame = 0;
@@ -148,7 +156,7 @@ export function SiteHeader(props: SiteHeaderProps) {
                         aria-expanded={open()}
                         aria-controls="site-menu"
                         aria-label={open() ? ui.menu.close : ui.menu.open}
-                        onClick={() => setOpen((value) => !value)}
+                        onClick={toggleMenu}
                     >
                         <Show when={open()} fallback={<Menu class="size-[1.125rem]"/>}>
                             <X class="size-[1.125rem]"/>
@@ -165,7 +173,7 @@ export function SiteHeader(props: SiteHeaderProps) {
                     data-testid="site-menu"
                     class="site-menu appear"
                 >
-                    <nav aria-label={ui.navLabel} data-testid="site-menu-nav">
+                    <nav aria-label={lang === "es" ? "Secciones del sitio" : "Site sections"} data-testid="site-menu-nav">
                         <ul class="grid gap-0.5">
                             <For each={items()}>
                                 {(section) => (

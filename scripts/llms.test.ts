@@ -31,11 +31,11 @@ describe("buildLlmsTxt", () => {
         expect(text.startsWith("# Ana Pérez\n\n> About Ana.\n")).toBe(true);
     });
 
-    it("lists the English pages by section and leaves the Spanish ones out", () => {
+    it("lists both English and Spanish pages by section", () => {
         expect(text).toContain("## Profile\n\n- [Ana](https://example.com/en): About Ana.\n- [Backend](https://example.com/en/backend): About Backend.\n");
         expect(text).toContain("## Projects and case studies\n\n- [Projects](https://example.com/en/projects): About Projects.\n- [Shop]");
         expect(text).toContain("## Experience\n\n- [Acme](https://example.com/en/experience/acme)");
-        expect(text).not.toContain("https://example.com/es");
+        expect(text).toContain("## Perfil (ES)\n\n- [Ana en español](https://example.com/es): About Ana en español.\n");
         expect(text).not.toContain("## Education");
     });
 

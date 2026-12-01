@@ -37,7 +37,9 @@ const NEAR = {rootMargin: "600px"};
             </main>
     )}
     <PageIsland part="footer" {...common}/>
-    <PageIsland part="whatsapp" {...common}/>
-    <PageIsland client:settled part="assistant" {...common}/>
+    <aside aria-label={route.lang === "es" ? "Acciones rápidas" : "Quick actions"}>
+        <PageIsland part="whatsapp" {...common}/>
+        <PageIsland client:settled part="assistant" {...common}/>
+    </aside>
     <PageIsland client:settled part="boot" {...common}/>
 </Page>

@@ -96,7 +96,7 @@ export function ContactSection() {
                                 <p class="wrap-anywhere text-fg">
                                     <Show when={detail.href} fallback={detail.value}>
                                         {(href) => (
-                                            <a href={href()} class="hover:text-primary"
+                                            <a href={href()} class="inline-flex min-h-6 items-center hover:text-primary"
                                                data-testid={detail.copy ? "contact-email-link" : undefined}
                                                target={href().startsWith("http") ? "_blank" : undefined}
                                                rel={href().startsWith("http") ? "noopener noreferrer" : undefined}>
@@ -128,7 +128,9 @@ export function ContactSection() {
                 </ul>
             </div>
         }>
-            <form onSubmit={submit}
+            <form method="post"
+                  action="#contact"
+                  onSubmit={submit}
                   aria-labelledby="contact-title"
                   data-testid="contact-form"
                   class="space-y-5 rounded-lg border border-border bg-surface p-6 shadow-card">
@@ -142,7 +144,8 @@ export function ContactSection() {
                 <div>
                     <label for="contact-email"
                            class="mb-2 block text-sm font-semibold text-fg">{contact.form.email}</label>
-                    <Input id="contact-email" data-testid="contact-email-input" name="email" type="email" autocomplete="email" spellcheck={false}
+                    <Input id="contact-email" data-testid="contact-email-input" name="email" type="email" autocomplete="email"
+                           autocorrect="off" autocapitalize="none" spellcheck={false}
                            required value={form().email}
                            placeholder={contact.placeholders.email}
                            onInput={update("email")}/>

@@ -77,7 +77,7 @@ jobs:
 
     steps:
       - name: Checkout compose file
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ env.HEAD_SHA }}
           sparse-checkout: compose.yaml
@@ -89,8 +89,8 @@ jobs:
           umask 077
           mkdir stage
           cp compose.yaml stage/compose.yaml
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            tag="${REQUESTED_TAG:-latest}"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ -n "$REQUESTED_TAG" ]; then
+            tag="$REQUESTED_TAG"
           else
             tag="sha-${HEAD_SHA:0:7}"
           fi
@@ -172,9 +172,27 @@ jobs:
 
       - name: Verify public site
         run: |
+          set -euo pipefail
           for _ in $(seq 1 12); do
             if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$SITE_URL/en")" = 200 ]; then
-              curl -fsS --max-time 10 -o /dev/null -w "Spanish page: %{http_code}\n" "$SITE_URL/es"
+              for path in /es /en/about /en/services /es/services /en/reasons /en/projects/smartpot /llms.txt /cv/Sebastian-Lopez-Osorno-ATS-EN.pdf; do
+                code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$SITE_URL$path")
+                if [ "$code" != 200 ]; then
+                  echo "::error::$SITE_URL$path returned $code instead of 200."
+                  exit 1
+                fi
+              done
+              headers=$(curl -sI --max-time 10 -H 'Accept-Encoding: gzip, deflate, br' "$SITE_URL/en")
+              if ! printf '%s\n' "$headers" | grep -qi '^content-encoding: br'; then
+                echo "::error::$SITE_URL/en did not negotiate Brotli compression."
+                exit 1
+              fi
+              csp=$(printf '%s\n' "$headers" | grep -i '^content-security-policy:' || true)
+              if [ -z "$csp" ] || printf '%s\n' "$csp" | grep -q "script-src[^;]*'unsafe-inline'"; then
+                echo "::error::$SITE_URL/en returned a missing or weakened script-src CSP."
+                exit 1
+              fi
+              echo "Verified routes, Brotli and CSP on $SITE_URL."
               exit 0
             fi
             sleep 5

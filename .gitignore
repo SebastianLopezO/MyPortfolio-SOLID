@@ -41,3 +41,6 @@ scripts/og/.render-*.html
 # Astro generated types
 .astro/
 /.agents
+
+# Local massive multi-agent audits
+Audits_Masivas_1000_Agentes/

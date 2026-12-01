@@ -100,6 +100,7 @@ const RULES: { id: Exclude<IntentId, "roleFit" | "greeting" | "company" | "progr
 ];
 
 const GREETINGS = new Set(["hello", "good", "morning", "afternoon", "evening", "there", "tarde", "noche", "dia"]);
+const CANDIDATE_NAME = new Set(["sebastian", "lopez", "osorno"]);
 
 /** Projects a question can name, by the token their name leaves after normalizing. */
 const PROJECT_TOKENS: Partial<Record<string, ProjectId>> = {
@@ -185,6 +186,9 @@ export const detect = (query: string, activeRole: RoleId | null): Detection => {
 
     if (tokens.length > 0 && tokens.every((token) => GREETINGS.has(token))) {
         return {intents: ["greeting"], role: null, ...none};
+    }
+    if (tokens.length > 0 && tokens.every((token) => CANDIDATE_NAME.has(token))) {
+        return {intents: ["about"], role: null, ...none};
     }
 
     const role = detectRole(tokens, activeRole) ?? (set.has("fit") || set.has("role") ? activeRole : null);

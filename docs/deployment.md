@@ -5,7 +5,7 @@ The production server only pulls images; it never builds.
 
 ```
 push to main ─► CI (lint, tests, build, e2e, Lighthouse, Docker smoke test)
-            └─► Publish Docker Image ─► ghcr.io/sebastianlopezo/myportfolio:{latest, sha-xxxxxxx, x.y.z}
+            └─► Publish Docker Image ─► ghcr.io/sebastianlopezo/myportfolio-solid:{latest, sha-xxxxxxx, x.y.z}
                                     └─► Deploy to Production (SSH + docker compose)
 ```
 
@@ -33,7 +33,7 @@ push to main ─► CI (lint, tests, build, e2e, Lighthouse, Docker smoke test)
 | `/path/`                              | `301` to `/path` (query kept)                                                        |
 | `/path/index.html`, `/index.html`     | `301` to `/path` and `/` (query kept): one address per page                          |
 | unknown path, `/404.html`             | `404` with the bilingual `404.html`                                                  |
-| any method other than `GET` or `HEAD` | `405`; request bodies are capped at 1 KB and slow clients time out after 10 s        |
+| any method other than `GET` or `HEAD` | `405` with `Allow: GET, HEAD`; request bodies are capped at 1 KB and slow clients time out after 10 s |
 | `/assets/*`                           | `Cache-Control: public, max-age=31536000, immutable`                                 |
 | images, PDFs                          | `Cache-Control: public, max-age=604800`                                              |
 | `robots.txt`, `sitemap.xml`           | `Cache-Control: public, max-age=3600`                                                |
@@ -43,7 +43,7 @@ that asks over HTTP/1.0 (`gzip_http_version 1.0`, `gzip_proxied any`): Brotli to
 a quarter smaller than gzip on the pages, and gzip to the rest. `brotli_static` comes from ngx_brotli's static
 module, which the Dockerfile builds against the source of the image's own nginx (signed by an nginx developer's
 key) and loads in `nginx.conf`; the host needs nothing for it. Every response carries the headers in
-`nginx/security-headers.conf` (CSP, HSTS, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, COOP).
+`nginx/security-headers.conf` (CSP, HSTS, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, COOP, CORP).
 
 > The CSP runs no inline script it does not name by its SHA-256 hash, and no `eval`. The pages carry six inline
 > scripts: the role lock and the speculation rules that prefetch the page a link is about to open
@@ -129,8 +129,8 @@ The container runs as uid 101 with a read-only root filesystem, `no-new-privileg
 To check that an image was built and signed by this repository's workflow:
 
 ```bash
-cosign verify ghcr.io/sebastianlopezo/myportfolio:latest \
-  --certificate-identity-regexp '^https://github.com/SebastianLopezO/MyPortfolio/' \
+cosign verify ghcr.io/sebastianlopezo/myportfolio-solid:latest \
+  --certificate-identity-regexp '^https://github.com/SebastianLopezO/MyPortfolio-SOLID/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

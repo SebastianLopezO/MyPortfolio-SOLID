@@ -31,7 +31,12 @@ describe("sitemap and robots", () => {
         expect(profile).not.toContain("<image:image>");
     });
 
-    it("points crawlers to the sitemap", () => {
-        expect(buildRobots()).toContain("Sitemap: https://sebastianlopezo.page/sitemap.xml");
+    it("points crawlers to the sitemap and declares an explicit AI crawler policy", () => {
+        const robots = buildRobots();
+        expect(robots).toContain("Sitemap: https://sebastianlopezo.page/sitemap.xml");
+        expect(robots).toContain("https://sebastianlopezo.page/llms.txt");
+        expect(robots).toContain("User-agent: OAI-SearchBot");
+        expect(robots).toContain("User-agent: ClaudeBot");
+        expect(robots).toContain("User-agent: PerplexityBot");
     });
 });

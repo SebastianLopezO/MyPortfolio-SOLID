@@ -42,7 +42,7 @@ export function CertificationsSection() {
                                     <Link to={buildDetailPath(lang, "certifications", {
                                         slug: CERTIFICATION_SLUG[item.id],
                                         locked: locked()
-                                    })} data-testid={`certification-link-${item.id}`} class="inline-block py-0.5 leading-snug hover:text-primary">
+                                    })} data-testid={`certification-link-${item.id}`} class="inline-flex min-h-6 items-center py-0.5 leading-snug hover:text-primary">
                                         {item.title}
                                     </Link>
                                 </h3>

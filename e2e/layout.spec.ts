@@ -1,6 +1,7 @@
 import {expect, test} from "./fixtures";
 
 const VIEWPORTS = [
+    {width: 320, height: 568},
     {width: 360, height: 780},
     {width: 768, height: 1024},
     {width: 1440, height: 900},
@@ -34,6 +35,9 @@ for (const viewport of VIEWPORTS) {
 for (const viewport of VIEWPORTS) {
     for (const path of [
         "/en/about", "/es/about",
+        "/en/services", "/es/services",
+        "/en/reasons", "/es/reasons",
+        "/en/metrics",
         "/en/projects", "/es/projects/integration-platform", "/en/projects/smartpot", "/es/projects/computer-engineering",
         "/es/experience/tivenos", "/en/education/computer-engineering", "/en/certifications/search-console-seo", "/es/organizations/engineeringsebastian-s",
         "/en/certifications",

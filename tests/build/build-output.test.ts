@@ -270,19 +270,26 @@ describe("precompressed files", () => {
 });
 
 describe("content security policy", () => {
-    const policy = readFileSync(join(import.meta.dirname, "../../nginx/security-headers.conf"), "utf8")
-        .match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? "";
+    const headers = readFileSync(join(import.meta.dirname, "../../nginx/security-headers.conf"), "utf8");
+    const policy = headers.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? "";
     const scriptSrc = policy.split(";").map((directive) => directive.trim()).find((directive) => directive.startsWith("script-src ")) ?? "";
 
-    it("runs no inline script the policy does not name by its hash", () => {
+    it("runs no inline script the policy does not name by its hash, and keeps no unused hashes", () => {
         expect(scriptSrc).toMatch(/^script-src 'self' /);
         expect(scriptSrc).not.toMatch(/'unsafe-inline'|'unsafe-eval'/);
+        expect(headers).toContain('Cross-Origin-Resource-Policy "same-origin"');
+        const used = new Set<string>();
         for (const file of ["index.html", "404.html", ...ALL_PAGES.map((path) => `${path}/index.html`)]) {
             for (const [, attributes, code] of read(file).matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
                 if (attributes.includes("application/ld+json")) continue;
                 const hash = `'sha256-${createHash("sha256").update(code).digest("base64")}'`;
+                used.add(hash);
                 expect(scriptSrc, `${file} has an inline script the policy blocks; allow ${hash} in nginx/security-headers.conf`).toContain(hash);
             }
+        }
+        const declared = [...scriptSrc.matchAll(/'sha256-[^']+'/g)].map((match) => match[0]);
+        for (const hash of declared) {
+            expect(used.has(hash), `nginx/security-headers.conf declares unused CSP hash ${hash}`).toBe(true);
         }
     });
 });
@@ -305,12 +312,12 @@ describe("crawler files", () => {
         }
     });
 
-    it("maps every English page, the resumes and the contact in llms.txt", () => {
+    it("maps every English and Spanish page, the resumes and the contact in llms.txt", () => {
         const llms = read("llms.txt");
         expect(llms.startsWith("# Sebastián López Osorno\n\n> ")).toBe(true);
         const links = [...llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map((match) => match[1]).filter((href) => href.startsWith(SITE));
         const paths = links.map((href) => href.slice(SITE.length));
-        expect(paths.filter((path) => !path.startsWith("/cv/")).sort()).toEqual(ALL_PAGES.filter((path) => path.startsWith("/en")).sort());
+        expect(paths.filter((path) => !path.startsWith("/cv/")).sort()).toEqual([...ALL_PAGES].sort());
         for (const path of paths.filter((path) => path.startsWith("/cv/"))) expect(existsSync(join(DIST, path)), path).toBe(true);
         expect(llms).not.toMatch(/&amp;|&#x27;|&quot;/);
     });

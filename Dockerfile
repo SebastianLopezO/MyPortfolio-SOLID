@@ -60,7 +60,7 @@ FROM nginxinc/nginx-unprivileged:1.31.7-alpine-slim@sha256:a8cb0f33d51fa107c96fd
 
 LABEL org.opencontainers.image.title="MyPortfolio" \
       org.opencontainers.image.description="Bilingual prerendered portfolio of Sebastián López Osorno served by unprivileged nginx" \
-      org.opencontainers.image.source="https://github.com/SebastianLopezO/MyPortfolio" \
+      org.opencontainers.image.source="https://github.com/SebastianLopezO/MyPortfolio-SOLID" \
       org.opencontainers.image.url="https://sebastianlopezo.page"
 
 # Alpine publishes security fixes faster than the base image is rebuilt (pcre2, which nginx's regex locations use,

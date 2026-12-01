@@ -139,7 +139,7 @@ export function MetricsContent() {
 
             <div class="enter-each mt-10 grid gap-6 lg:grid-cols-2">
                 <section aria-labelledby="metrics-areas" data-testid="metrics-areas-section" class="rounded-lg border border-border bg-surface p-6">
-                    <h3 id="metrics-areas" class="font-semibold text-fg">{metrics.areas.title}</h3>
+                    <h2 id="metrics-areas" class="font-semibold text-fg">{metrics.areas.title}</h2>
                     <p class="mt-1 text-sm text-fg-subtle">
                         {fill(metrics.areas.note, {
                             date: formatDay(COMMIT_AREAS_DAY, locale),
@@ -180,7 +180,7 @@ export function MetricsContent() {
                 </section>
 
                 <section aria-labelledby="metrics-languages" data-testid="metrics-languages-section" class="rounded-lg border border-border bg-surface p-6">
-                    <h3 id="metrics-languages" class="font-semibold text-fg">{metrics.languages.title}</h3>
+                    <h2 id="metrics-languages" class="font-semibold text-fg">{metrics.languages.title}</h2>
                     <p class="mt-1 text-sm text-fg-subtle">{fill(metrics.languages.note, {hours: number(codingHours)})}</p>
                     <p class="mt-4 flex gap-5 text-xs text-fg-muted">
                         <span class="inline-flex items-center gap-2"><span aria-hidden="true"
@@ -219,7 +219,7 @@ export function MetricsContent() {
             <section aria-labelledby="metrics-years"
                      data-testid="metrics-years-section"
                      class="section-enter mt-6 rounded-lg border border-border bg-surface p-6">
-                <h3 id="metrics-years" class="font-semibold text-fg">{metrics.years.title}</h3>
+                <h2 id="metrics-years" class="font-semibold text-fg">{metrics.years.title}</h2>
                 <p class="mt-1 text-sm text-fg-subtle">{metrics.years.note}</p>
                 {/* Rows with horizontal bars on phones and tablets; from 64rem, one column per year. */}
                 <ol class="mt-6 grid gap-4 lg:grid-cols-5 lg:gap-x-4">
@@ -266,7 +266,7 @@ export function MetricsContent() {
 
             <div class="enter-each mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                 <section aria-labelledby="metrics-weekdays" class="rounded-lg border border-border bg-surface p-6">
-                    <h3 id="metrics-weekdays" class="font-semibold text-fg">{metrics.habits.weekdaysTitle}</h3>
+                    <h2 id="metrics-weekdays" class="font-semibold text-fg">{metrics.habits.weekdaysTitle}</h2>
                     <ol class="mt-5 grid grid-cols-7 gap-2">
                         <For each={githubStats.weekdays}>{(count, index) => (
                             <li class="flex flex-col items-center gap-1.5">
@@ -283,7 +283,7 @@ export function MetricsContent() {
                 </section>
 
                 <section aria-labelledby="metrics-editors" class="rounded-lg border border-border bg-surface p-6">
-                    <h3 id="metrics-editors" class="font-semibold text-fg">{metrics.habits.editorsTitle}</h3>
+                    <h2 id="metrics-editors" class="font-semibold text-fg">{metrics.habits.editorsTitle}</h2>
                     <ul class="mt-5 space-y-3">
                         <For each={githubStats.wakatime.editors}>{(editor) => (
                             <li
@@ -330,7 +330,7 @@ export function MetricsContent() {
                 </button>
             }>
                 <div data-testid="metrics-charts" class="mt-10">
-                    <h3 class="font-semibold text-fg">{metrics.imagesTitle}</h3>
+                    <h2 class="font-semibold text-fg">{metrics.imagesTitle}</h2>
                     <ul class="mt-5 grid gap-5 md:grid-cols-2">
                         <For each={metricImages}>{({wide, ...image}) => (
                             <li

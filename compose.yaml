@@ -25,7 +25,7 @@ x-hardening: &hardening
 services:
   web-portfolio:
     <<: *hardening
-    image: ghcr.io/sebastianlopezo/myportfolio:${PORTFOLIO_TAG:-latest}
+    image: ghcr.io/sebastianlopezo/myportfolio-solid:${PORTFOLIO_TAG:?Set PORTFOLIO_TAG to an immutable image tag (e.g. sha-xxxxxxx)}
     container_name: portfolio-web
     ports:
       - "${PORTFOLIO_BIND_ADDRESS:-127.0.0.1}:${PORTFOLIO_PORT:-8080}:8080"

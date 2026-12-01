@@ -7,11 +7,11 @@ export function NotFoundPage() {
     return (
         <main id="main" data-testid="not-found-main" class="hero-backdrop grid min-h-dvh place-items-center px-4 py-24">
             <div class="max-w-xl text-center">
-                <p data-testid="not-found-code" class="font-display text-display text-fg">404</p>
+                <h1 data-testid="not-found-code" class="font-display text-display text-fg">404</h1>
                 <For each={LANGS}>
                     {(lang) => (
                         <section lang={lang} data-testid={`not-found-section-${lang}`} aria-label={notFoundCopy[lang].title} class="mt-8">
-                            <h1 data-testid={`not-found-title-${lang}`} class="text-title text-fg">{notFoundCopy[lang].title}</h1>
+                            <h2 data-testid={`not-found-title-${lang}`} class="text-title text-fg">{notFoundCopy[lang].title}</h2>
                             <p data-testid={`not-found-description-${lang}`} class="mt-2 text-fg-muted">{notFoundCopy[lang].description}</p>
                             <a
                                 href={withBase(buildPath(lang, null))}

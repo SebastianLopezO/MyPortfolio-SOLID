@@ -236,7 +236,7 @@ export default function AssistantPanel(props: AssistantPanelProps) {
                     </ul>
                 </div>
 
-                <form onSubmit={submit} aria-label={copy.inputLabel} data-testid="assistant-form" class="flex gap-2 px-5 pt-3 pb-5">
+                <form onSubmit={submit} aria-labelledby="assistant-title" data-testid="assistant-form" class="flex gap-2 px-5 pt-3 pb-5">
                     <label for="assistant-input" class="sr-only">{copy.inputLabel}</label>
                     <Input
                         ref={input}

@@ -163,8 +163,8 @@ nginx/                  production server config
 e2e/, tests/            browser and build output tests
 ```
 
-**Rendering.** `pnpm build` (`scripts/build.ts`) runs Astro, which renders the 182 pages (12 profile views, 2 project
-indexes, 64 project pages, 8 detail indexes and 96 detail pages) and `404.html` with the CSS inlined, then
+**Rendering.** `pnpm build` (`scripts/build.ts`) runs Astro, which renders the 260 pages (12 profile views, 2 project
+indexes, 64 project pages, 18 detail indexes and single pages, and 164 detail pages) and `404.html` with the CSS inlined, then
 `scripts/postbuild.ts`, which writes `sitemap.xml`, `robots.txt`, `llms.txt` and the root's language redirect, hashes
 each page's text into `page-dates.json` (a page keeps the `lastmod` the live site gave it until its text changes), and
 pre-compresses everything with Brotli and gzip. Every page is one catch-all route, `src/pages/[...path].astro`, built

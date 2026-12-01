@@ -111,6 +111,23 @@ export function ResumeSection() {
                             </a>
                         </Show>
                     </div>
+                    <noscript>
+                        <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-fg-muted">
+                            <For each={resumeVersions}>{(item) => (
+                                <li>
+                                    <a
+                                        href={withBase(item.files[lang])}
+                                        target={item.external ? "_blank" : undefined}
+                                        rel={item.external ? "noopener noreferrer" : undefined}
+                                        download={item.external ? undefined : ""}
+                                        class="underline decoration-border-strong underline-offset-4 hover:text-primary"
+                                    >
+                                        {resume.versions[item.id].label}
+                                    </a>
+                                </li>
+                            )}</For>
+                        </ul>
+                    </noscript>
                 </div>
 
                 <a
